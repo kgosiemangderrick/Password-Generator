@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="generator-container">
+        <h1>Password Generator</h1>
+        
+        <div class="password-display">
+            <input type="text" id="password" readonly placeholder="Click generate">
+            <button onclick="copyPassword()" class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+        
+        <div class="options">
+            <div class="option">
+                <label>Password Length:</label>
+                <input type="number" id="length" min="4" max="20" value="12">
+            </div>
+            
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="uppercase" checked> Include Uppercase (ABC)
+                </label>
+            </div>
+            
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="lowercase" checked> Include Lowercase (abc)
+                </label>
+            </div>
+            
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="numbers" checked> Include Numbers (123)
+                </label>
+            </div>
+            
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="symbols"> Include Symbols (!@#)
+                </label>
+            </div>
+        </div>
+        
+        <button onclick="generatePassword()" class="generate-btn">Generate Password</button>
+        
+        <div class="password-strength" id="strength">
+            <div class="strength-bar" id="strengthBar"></div>
+        </div>
+        
+        <div class="saved-passwords">
+            <h3>Saved Passwords:</h3>
+            <div id="savedList"></div>
+            <button onclick="clearSaved()" class="clear-btn">Clear Saved</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
